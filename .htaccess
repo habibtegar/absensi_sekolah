@@ -1,0 +1,41 @@
+Options -Indexes
+
+# ============================================================
+#  .htaccess - Sistem Absensi Sekolah
+#  Fungsi: URL rewriting & keamanan folder
+# ============================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /absensi_sekolah/
+
+    # Lewati jika request ke file/folder yang benar-benar ada
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Semua request diarahkan ke index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# ============================================================
+#  Blokir akses langsung ke folder sensitif
+# ============================================================
+<FilesMatch "\.(env|sql|log|sh|json)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Blokir akses ke folder app/ & database/ secara langsung
+<IfModule mod_rewrite.c>
+    RewriteRule ^app/(.*)$      - [F,L]
+    RewriteRule ^database/(.*)$ - [F,L]
+</IfModule>
+
+# ============================================================
+#  Header keamanan
+# ============================================================
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>

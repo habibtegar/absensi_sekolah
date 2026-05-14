@@ -1,0 +1,61 @@
+/* --- DASHBOARD SPECIFIC STYLES --- */
+/* Layout global dikelola oleh style.css agar fitur collapse berfungsi */
+
+.sb { transition: width .3s ease, transform .3s ease; }
+.tb { transition: left .3s ease; }
+.main { transition: margin-left .3s ease; }
+
+/* --- PAGE HEADER --- */
+.ph { margin-bottom:1.5rem; }
+.ph h1 { font-size:1.35rem;font-weight:800;color:#0f172a; }
+.ph p { font-size:.82rem;color:#64748b;margin-top:.2rem; }
+
+/* --- STAT CARDS (class .scard) --- */
+.scard { background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;gap:1rem;transition:.25s;position:relative;overflow:hidden; }
+.scard:hover { transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.09); }
+.scard::before { content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px; }
+.scard.c1::before { background:#6366f1; } .scard.c2::before { background:#10b981; }
+.scard.c3::before { background:#f59e0b; } .scard.c4::before { background:#06b6d4; }
+.sicon { width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0; }
+.scard.c1 .sicon { background:#eef2ff;color:#6366f1; } .scard.c2 .sicon { background:#d1fae5;color:#10b981; }
+.scard.c3 .sicon { background:#fef3c7;color:#f59e0b; } .scard.c4 .sicon { background:#cffafe;color:#06b6d4; }
+.sval { font-size:1.85rem;font-weight:800;line-height:1; }
+.slbl { font-size:.78rem;color:#64748b;font-weight:500;margin-top:.25rem; }
+
+/* --- ABSENSI CARDS --- */
+.abcard { border-radius:14px;padding:1.1rem 1.25rem;color:#fff;display:flex;align-items:center;justify-content:space-between; }
+.abcard.ah { background:linear-gradient(135deg,#10b981,#059669); }
+.abcard.as { background:linear-gradient(135deg,#f59e0b,#d97706); }
+.abcard.ai { background:linear-gradient(135deg,#06b6d4,#0891b2); }
+.abcard.aa { background:linear-gradient(135deg,#ef4444,#dc2626); }
+.abcard .num { font-size:2rem;font-weight:800;line-height:1; }
+.abcard .lbl { font-size:.78rem;opacity:.85;margin-top:.2rem; }
+.abcard .pct { font-size:1.5rem;font-weight:700;opacity:.8; }
+
+/* --- CARD (class .card-hd) --- */
+.card { background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.05); }
+.card-hd { padding:.9rem 1.25rem;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between; }
+.card-hd h2 { font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin:0; }
+.card-hd h2 i { color:#6366f1; }
+.card-bd { padding:1.25rem; }
+
+/* --- BADGE --- */
+.badge { display:inline-flex;align-items:center;font-size:.72rem;font-weight:600;padding:.22rem .6rem;border-radius:99px; }
+.bh { background:#d1fae5;color:#065f46; } .bs { background:#fef3c7;color:#92400e; }
+.bi2 { background:#cffafe;color:#0e7490; } .ba { background:#fee2e2;color:#991b1b; }
+
+/* --- FOOTER --- */
+.foot { text-align:center;padding:.75rem;font-size:.75rem;color:#64748b;border-top:1px solid #e2e8f0;background:#fff; }
+
+/* --- OVERLAY --- */
+.overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999; }
+.overlay.show { display:block; }
+
+/* --- RESPONSIVE --- */
+@media(max-width:768px){
+  .sb { transform:translateX(-100%); }
+  .sb.open { transform:translateX(0);z-index:1001; }
+  .main { margin-left:0; }
+  .tb { left:0; }
+  .page { padding:1rem; }
+}
