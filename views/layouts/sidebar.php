@@ -30,7 +30,8 @@ function isActive(string $path): string {
 // Menu per role
 $menus = [
     'admin' => [
-        ['icon'=>'bi-speedometer2',   'label'=>'Dashboard',     'url'=>'dashboard/admin'],
+        ['icon'=>'bi-speedometer2',   'label'=>'Dashboard',      'url'=>'dashboard/admin'],
+        ['icon'=>'bi-person-badge',   'label'=>'Data Guru',      'url'=>'guru'],
         ['icon'=>'bi-people-fill',    'label'=>'Data Siswa',     'url'=>'siswa'],
         ['icon'=>'bi-calendar-check', 'label'=>'Absensi',        'url'=>'absensi'],
         ['icon'=>'bi-file-earmark-bar-graph','label'=>'Laporan', 'url'=>'laporan'],
@@ -39,9 +40,9 @@ $menus = [
     'guru' => [
         ['icon'=>'bi-speedometer2',   'label'=>'Dashboard',  'url'=>'dashboard/guru'],
         ['icon'=>'bi-people-fill',    'label'=>'Data Siswa', 'url'=>'siswa'],
-        ['icon'=>'bi-calendar-check', 'label'=>'Input Absensi','url'=>'absensi/input'],
         ['icon'=>'bi-file-earmark-bar-graph','label'=>'Laporan','url'=>'laporan'],
     ],
+
     'siswa' => [
         ['icon'=>'bi-speedometer2',   'label'=>'Dashboard',      'url'=>'dashboard/siswa'],
         ['icon'=>'bi-calendar2-check','label'=>'Kehadiran Saya', 'url'=>'absensi/saya'],
@@ -87,7 +88,7 @@ $currentMenu = $menus[$role] ?? $menus['siswa'];
       <span class="sb-urole"><?= ucfirst($role) ?></span>
     </div>
     <a href="<?= BASE_URL ?>/logout" class="sb-logout" title="Logout" onclick="return confirm('Yakin logout?')">
-      <i class="bi bi-power"></i>
+      <i class="bi bi-door-open"></i>
     </a>
   </div>
 </nav>

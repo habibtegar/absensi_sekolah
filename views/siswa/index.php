@@ -25,7 +25,7 @@ require_once VIEW_PATH . 'layouts/header.php';
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h1>Data Siswa</h1>
-                        <p>Kelola data seluruh siswa di sekolah</p>
+                        <p>Kelola data seluruh siswa 10 PPLG 1</p>
                     </div>
                     <?php if ($user['role'] === 'admin'): ?>
                     <a href="<?= BASE_URL ?>/siswa/tambah" class="btn btn-primary d-flex align-items-center gap-2">

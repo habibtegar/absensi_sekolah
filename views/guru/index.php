@@ -58,6 +58,7 @@ require_once VIEW_PATH . 'layouts/header.php';
                                     <th class="ps-4 py-3" style="width: 50px;">Foto</th>
                                     <th class="py-3">NIP</th>
                                     <th class="py-3">Nama Guru</th>
+                                    <th class="py-3">Username</th>
                                     <th class="py-3 text-center">JK</th>
                                     <th class="py-3 text-center">Status</th>
                                     <?php if ($user['role'] === 'admin'): ?>
@@ -67,7 +68,7 @@ require_once VIEW_PATH . 'layouts/header.php';
                             </thead>
                             <tbody>
                                 <?php if (empty($guru)): ?>
-                                <tr><td colspan="<?= $user['role'] === 'admin' ? 6 : 5 ?>" class="text-center py-5 text-muted">Belum ada data guru.</td></tr>
+                                <tr><td colspan="<?= $user['role'] === 'admin' ? 7 : 6 ?>" class="text-center py-5 text-muted">Belum ada data guru.</td></tr>
                                 <?php else: foreach ($guru as $g): ?>
                                 <tr>
                                     <td class="ps-4">
@@ -81,6 +82,7 @@ require_once VIEW_PATH . 'layouts/header.php';
                                     </td>
                                     <td><span class="fw-bold"><?= $g['nip'] ?: '-' ?></span></td>
                                     <td><?= htmlspecialchars($g['nama']) ?></td>
+                                    <td><span class="badge bg-light text-dark border"><i class="bi bi-person-fill me-1"></i><?= htmlspecialchars($g['username'] ?? 'Belum ada') ?></span></td>
                                     <td class="text-center">
                                         <span class="badge bg-light text-dark border"><?= $g['jenis_kelamin'] ?></span>
                                     </td>

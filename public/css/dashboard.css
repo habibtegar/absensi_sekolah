@@ -8,7 +8,7 @@
 /* --- PAGE HEADER --- */
 .ph { margin-bottom:1.5rem; }
 .ph h1 { font-size:1.35rem;font-weight:800;color:#0f172a; }
-.ph p { font-size:.82rem;color:#64748b;margin-top:.2rem; }
+.ph p { font-size:.82rem;color:blackd;margin-top:.2rem; }
 
 /* --- STAT CARDS (class .scard) --- */
 .scard { background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;gap:1rem;transition:.25s;position:relative;overflow:hidden; }
@@ -19,8 +19,8 @@
 .sicon { width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0; }
 .scard.c1 .sicon { background:#eef2ff;color:#6366f1; } .scard.c2 .sicon { background:#d1fae5;color:#10b981; }
 .scard.c3 .sicon { background:#fef3c7;color:#f59e0b; } .scard.c4 .sicon { background:#cffafe;color:#06b6d4; }
-.sval { font-size:1.85rem;font-weight:800;line-height:1; }
-.slbl { font-size:.78rem;color:#64748b;font-weight:500;margin-top:.25rem; }
+.sval { font-size:1.85rem;font-weight:800;line-height:1;color:#1e293b; }
+.slbl { font-size:.78rem;color:black;font-weight:500;margin-top:.25rem; }
 
 /* --- ABSENSI CARDS --- */
 .abcard { border-radius:14px;padding:1.1rem 1.25rem;color:#fff;display:flex;align-items:center;justify-content:space-between; }
@@ -31,6 +31,16 @@
 .abcard .num { font-size:2rem;font-weight:800;line-height:1; }
 .abcard .lbl { font-size:.78rem;opacity:.85;margin-top:.2rem; }
 .abcard .pct { font-size:1.5rem;font-weight:700;opacity:.8; }
+
+/* --- REKAP ITEM (from siswa) --- */
+.rekap-item { 
+    background: #fff; border: 1px solid var(--border-color, #e2e8f0); 
+    border-radius: 20px; padding: 1.5rem; text-align: center; 
+    transition: all 0.3s ease; 
+}
+.rekap-item:hover { transform: translateY(-5px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+.rekap-item .rnum { font-size: 2.25rem; font-weight: 800; line-height: 1; margin-bottom: 0.5rem; }
+.rekap-item .rlbl { font-size: 0.8rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 
 /* --- CARD (class .card-hd) --- */
 .card { background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.05); }
@@ -47,15 +57,21 @@
 /* --- FOOTER --- */
 .foot { text-align:center;padding:.75rem;font-size:.75rem;color:#64748b;border-top:1px solid #e2e8f0;background:#fff; }
 
-/* --- OVERLAY --- */
-.overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999; }
-.overlay.show { display:block; }
+/* --- OVERLAY ---
+   Overwrite style rules untuk sidebar/topbar overlay di dashboard.css ini sengaja dihapus,
+   agar tidak bertabrakan dengan definisi global di public/css/style.css. */
 
-/* --- RESPONSIVE --- */
-@media(max-width:768px){
-  .sb { transform:translateX(-100%); }
-  .sb.open { transform:translateX(0);z-index:1001; }
-  .main { margin-left:0; }
-  .tb { left:0; }
-  .page { padding:1rem; }
+
+/* --- HOVER TILT (Admin Absensi Hari Ini) --- */
+.absensi-card[data-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
+
+.absensi-card[data-tilt].tilt {
+  transition: transform 120ms ease;
+}
+
+/* --- RESPONSIVE ---
+   Aturan responsive untuk layout sidebar/topbar dihapus dari dashboard.css,
+   agar hanya memakai rule yang konsisten di public/css/style.css. */

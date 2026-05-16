@@ -21,7 +21,8 @@ class AuthController
         }
         
         // Ambil daftar siswa untuk fitur login pencarian nama
-        $listSiswa = db_fetch_all(db_query("SELECT id, nama, user_id FROM siswa WHERE status='aktif' ORDER BY nama ASC"));
+        $listSiswa = db_fetch_all(db_query("SELECT id, nama, user_id, foto FROM siswa WHERE status='aktif' ORDER BY nama ASC"));
+
         
         require_once __DIR__ . '/../../views/auth/login.php';
     }
@@ -166,6 +167,7 @@ class AuthController
                 self::redirectWithError('Akun siswa tidak ditemukan.');
             }
 
+
             if (!$user['is_active']) {
                 self::redirectWithError('Akun Anda sedang dinonaktifkan.');
             }
@@ -175,9 +177,11 @@ class AuthController
             User::updateLastLogin((int)$user['id']);
             self::redirectToDashboard();
         } else {
-            // --- LOGIN STAFF (GURU/ADMIN) VIA USERNAME & PASSWORD ---
+            // --- LOGIN ADMIN/GURU VIA USERNAME & PASSWORD ---
             $username = trim($_POST['username'] ?? '');
             $password = trim($_POST['password'] ?? '');
+            $expectedRole = $loginType === 'guru' ? 'guru' : 'admin';
+
 
             if (empty($username) || empty($password)) {
                 self::redirectWithError('Username dan password wajib diisi.');
@@ -190,9 +194,15 @@ class AuthController
                 self::redirectWithError('Username atau password salah.');
             }
 
+            // Filter role sesuai tab login
+            if ($user['role'] !== $expectedRole) {
+                self::redirectWithError('Akun tidak sesuai role login yang dipilih.');
+            }
+
             if (!$user['is_active']) {
                 self::redirectWithError('Akun Anda sedang dinonaktifkan.');
             }
+
 
             // Login berhasil
             self::createSession($user);
@@ -307,7 +317,15 @@ class AuthController
 
         // --- HANDLE FOTO UPLOAD ---
         $fotoName = $_SESSION['user_foto'] ?? null;
-        if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
+        
+        if (!empty($_POST['hapus_foto'])) {
+            $uploadDir = BASE_PATH . 'public/uploads/siswa/';
+            if ($fotoName && file_exists($uploadDir . $fotoName)) {
+                @unlink($uploadDir . $fotoName);
+            }
+            $fotoName = null;
+            $_SESSION['user_foto'] = null;
+        } elseif (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
             $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
             $fileType = $_FILES['foto']['type'];
             
@@ -342,6 +360,12 @@ class AuthController
 
         // Update basic info
         db_query("UPDATE users SET nama = ?, email = ?, foto = ? WHERE id = ?", "sssi", [$nama, $email, $fotoName, $userId]);
+
+        // Jika user siswa, sinkronkan juga nama siswa di tabel siswa
+        $currentUser = self::user();
+        if ($currentUser['role'] === 'siswa') {
+            db_query("UPDATE siswa SET nama = ? WHERE user_id = ?", "si", [$nama, $userId]);
+        }
         
         // Update Session agar perubahan langsung terasa
         $_SESSION['user_nama'] = $nama;

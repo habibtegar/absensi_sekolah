@@ -36,6 +36,16 @@ require_once VIEW_PATH . 'layouts/header.php';
                                     <label class="form-label small fw-bold">Ganti Foto</label>
                                     <input type="file" name="foto" class="form-control form-control-sm" accept="image/*" onchange="previewImage(this)">
                                 </div>
+                                <?php if ($g['foto']): ?>
+                                <div class="mb-3 text-start">
+                                    <div class="form-check">
+                                        <input class="form-check-input shadow-none" type="checkbox" name="hapus_foto" value="1" id="hapusFoto">
+                                        <label class="form-check-label small text-danger" for="hapusFoto">
+                                            Hapus foto saat ini
+                                        </label>
+                                    </div>
+                                </div>
+                                <?php endif; ?>
                             </div>
                             <div class="col-12 col-md-8">
                                 <div class="row g-3">
@@ -76,6 +86,17 @@ require_once VIEW_PATH . 'layouts/header.php';
                                     <div class="col-12">
                                         <label class="form-label small fw-bold">Alamat Lengkap</label>
                                         <textarea name="alamat" class="form-control shadow-none" rows="3"><?= htmlspecialchars($g['alamat']) ?></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <h6 class="border-bottom pb-2 mb-3 text-muted">Informasi Akun Login (Opsional)</h6>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Username</label>
+                                        <input type="text" name="username" class="form-control shadow-none" value="<?= htmlspecialchars($g['username'] ?? '') ?>" placeholder="Username untuk login">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Password Baru</label>
+                                        <input type="password" name="password" class="form-control shadow-none" placeholder="Kosongkan jika tidak ingin mengubah">
                                     </div>
                                 </div>
                             </div>

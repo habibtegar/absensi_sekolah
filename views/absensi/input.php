@@ -37,7 +37,7 @@ require_once VIEW_PATH . 'layouts/header.php';
         <div class="page">
             <div class="ph mb-4">
                 <h1>Input Absensi Siswa</h1>
-                <p>Silakan pilih kelas dan tanggal untuk mengisi kehadiran</p>
+                <p>Silakan pilih untuk mengisi kehadiran</p>
             </div>
 
             <!-- Filter Panel -->

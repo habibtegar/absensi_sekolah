@@ -298,7 +298,10 @@ if (isset($_SESSION['user_id'])) {
     <!-- Nav Tabs -->
     <ul class="nav nav-pills nav-fill mb-4 p-1 bg-light rounded-pill border" id="loginTabs" role="tablist">
       <li class="nav-item">
-        <button class="nav-link active rounded-pill fw-bold" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff" type="button" role="tab">Guru / Admin</button>
+        <button class="nav-link active rounded-pill fw-bold" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button" role="tab">Admin</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link rounded-pill fw-bold" id="guru-tab" data-bs-toggle="tab" data-bs-target="#guru" type="button" role="tab">Guru</button>
       </li>
       <li class="nav-item">
         <button class="nav-link rounded-pill fw-bold" id="siswa-tab" data-bs-toggle="tab" data-bs-target="#siswa" type="button" role="tab">Siswa</button>
@@ -306,10 +309,10 @@ if (isset($_SESSION['user_id'])) {
     </ul>
 
     <div class="tab-content">
-      <!-- TAB STAFF (GURU/ADMIN) -->
-      <div class="tab-pane fade show active" id="staff" role="tabpanel">
+      <!-- TAB ADMIN -->
+      <div class="tab-pane fade show active" id="admin" role="tabpanel">
         <form id="loginForm" method="POST" action="<?= BASE_URL ?>/login/proses" novalidate>
-          <input type="hidden" name="login_type" value="staff">
+          <input type="hidden" name="login_type" value="admin">
           <div class="mb-3">
             <label for="username" class="form-label">Username</label>
             <div class="input-group-modern">
@@ -333,6 +336,41 @@ if (isset($_SESSION['user_id'])) {
             <span class="spinner" id="btnSpinner"></span>
             <span id="btnText"><i class="bi bi-box-arrow-in-right me-1"></i> Masuk</span>
           </button>
+
+
+
+
+        </form>
+      </div>
+
+      <!-- TAB GURU -->
+      <div class="tab-pane fade" id="guru" role="tabpanel">
+        <form id="loginFormGuru" method="POST" action="<?= BASE_URL ?>/login/proses" novalidate>
+          <input type="hidden" name="login_type" value="guru">
+
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <div class="input-group-modern">
+              <i class="bi bi-person input-icon"></i>
+              <input type="text" id="usernameGuru" name="username" class="form-control-modern" placeholder="Masukkan username" required autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group-modern">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="passwordGuru" name="password" class="form-control-modern" placeholder="••••••••" required autocomplete="current-password" />
+              <button type="button" class="toggle-pass" id="togglePassGuru">
+                <i class="bi bi-eye" id="eyeIconGuru"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login mb-2" id="btnLoginGuru">
+            <span class="spinner" id="btnSpinnerGuru"></span>
+            <span id="btnTextGuru"><i class="bi bi-box-arrow-in-right me-1"></i> Masuk</span>
+          </button>
         </form>
       </div>
 
@@ -352,10 +390,15 @@ if (isset($_SESSION['user_id'])) {
                 <input type="hidden" name="user_id" value="<?= $s['user_id'] ?>">
                 <button type="submit" class="w-100 text-start border-0 bg-transparent p-3 border-bottom hover-bg-light siswa-name-btn" style="transition: .2s">
                   <div class="d-flex align-items-center">
-                    <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px; font-size: .8rem">
-                      <i class="bi bi-person-fill"></i>
+                    <div class="rounded-circle overflow-hidden me-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border:1px solid rgba(99,102,241,0.25); background:#eef2ff;">
+                      <?php if (!empty($s['foto'])): ?>
+                        <img src="<?= BASE_URL ?>/public/uploads/siswa/<?= htmlspecialchars($s['foto']) ?>" alt="Foto Siswa" style="width:100%;height:100%;object-fit:cover;"/>
+                      <?php else: ?>
+                        <i class="bi bi-person-fill" style="color:#4f46e5;"></i>
+                      <?php endif; ?>
                     </div>
                     <span class="fw-medium text-dark"><?= htmlspecialchars($s['nama']) ?></span>
+
                   </div>
                 </button>
               </form>
@@ -389,13 +432,25 @@ if (isset($_SESSION['user_id'])) {
   const btnSpinner = document.getElementById('btnSpinner');
   const btnText = document.getElementById('btnText');
 
-  // Toggle tampilkan/sembunyikan password
-  togglePass.addEventListener('click', function () {
+  // Toggle tampilkan/sembunyikan password (ADMIN)
+  togglePass?.addEventListener('click', function () {
     const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
     password.setAttribute('type', type);
     eyeIcon.classList.toggle('bi-eye');
     eyeIcon.classList.toggle('bi-eye-slash');
   });
+
+  // Toggle tampilkan/sembunyikan password (GURU)
+  const togglePassGuru = document.getElementById('togglePassGuru');
+  const passwordGuru = document.getElementById('passwordGuru');
+  const eyeIconGuru = document.getElementById('eyeIconGuru');
+  togglePassGuru?.addEventListener('click', function () {
+    const type = passwordGuru.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordGuru.setAttribute('type', type);
+    eyeIconGuru.classList.toggle('bi-eye');
+    eyeIconGuru.classList.toggle('bi-eye-slash');
+  });
+
 
   // Filter pencarian nama siswa
   const siswaSearch = document.getElementById('siswaSearch');
@@ -416,9 +471,10 @@ if (isset($_SESSION['user_id'])) {
     });
   }
 
-  // Animasi saat submit
-  loginForm.addEventListener('submit', function (e) {
-    const userVal = document.getElementById('username').value.trim();
+  // Animasi saat submit (ADMIN)
+  loginForm?.addEventListener('submit', function (e) {
+    const userEl = document.getElementById('username');
+    const userVal = userEl?.value?.trim() ?? '';
     const passVal = password.value.trim();
 
     if (!userVal || !passVal) {
@@ -431,6 +487,28 @@ if (isset($_SESSION['user_id'])) {
     btnText.style.opacity = '0';
     btnLogin.disabled = true;
   });
+
+  // Animasi saat submit (GURU)
+  const loginFormGuru = document.getElementById('loginFormGuru');
+  const btnLoginGuru = document.getElementById('btnLoginGuru');
+  const btnSpinnerGuru = document.getElementById('btnSpinnerGuru');
+  const btnTextGuru = document.getElementById('btnTextGuru');
+  loginFormGuru?.addEventListener('submit', function (e) {
+    const userEl = document.getElementById('usernameGuru');
+    const userVal = userEl?.value?.trim() ?? '';
+    const passVal = passwordGuru.value.trim();
+
+    if (!userVal || !passVal) {
+      e.preventDefault();
+      alert('Username dan password harus diisi.');
+      return;
+    }
+
+    btnSpinnerGuru.style.display = 'block';
+    btnTextGuru.style.opacity = '0';
+    btnLoginGuru.disabled = true;
+  });
+
 
   // Handle klik pada tombol nama siswa (loading state)
   document.querySelectorAll('.siswa-name-btn').forEach(btn => {

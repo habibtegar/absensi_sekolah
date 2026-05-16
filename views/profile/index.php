@@ -77,6 +77,16 @@ require_once VIEW_PATH . 'layouts/header.php';
                                         <input type="file" name="foto" class="form-control shadow-none" accept="image/*">
                                         <div class="form-text small">Format: JPG, PNG, WebP. Maks 2MB.</div>
                                     </div>
+                                    <?php if ($fullUser['foto']): ?>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input shadow-none" type="checkbox" name="hapus_foto" value="1" id="hapusFotoProfile">
+                                            <label class="form-check-label small text-danger fw-bold" for="hapusFotoProfile">
+                                                Hapus foto saat ini
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <?php endif; ?>
                                     
                                     <div class="col-12 mt-4">
                                         <h6 class="border-bottom pb-2 mb-3 text-muted">Ganti Password (Kosongkan jika tidak ingin diubah)</h6>

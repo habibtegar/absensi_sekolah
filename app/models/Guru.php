@@ -41,7 +41,7 @@ class Guru
         $query = "INSERT INTO guru (nip, nama, jenis_kelamin, tempat_lahir, tanggal_lahir, alamat, no_telp, foto, user_id, status) 
                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
-        db_query($query, "ssssssssis", [
+        return db_query($query, "ssssssssis", [
             $data['nip'],
             $data['nama'],
             $data['jenis_kelamin'],
@@ -52,9 +52,7 @@ class Guru
             $data['foto'],
             $data['user_id'],
             $data['status']
-        ]);
-
-        return db_affected_rows() > 0;
+        ]) !== false;
     }
 
     public static function update(int $id, array $data): bool
@@ -65,7 +63,7 @@ class Guru
                     no_telp = ?, foto = ?, status = ?
                   WHERE id = ?";
         
-        db_query($query, "sssssssssi", [
+        return db_query($query, "sssssssssi", [
             $data['nip'],
             $data['nama'],
             $data['jenis_kelamin'],
@@ -76,9 +74,7 @@ class Guru
             $data['foto'],
             $data['status'],
             $id
-        ]);
-
-        return db_affected_rows() >= 0;
+        ]) !== false;
     }
 
     public static function delete(int $id): bool

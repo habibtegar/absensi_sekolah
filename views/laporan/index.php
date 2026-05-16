@@ -39,7 +39,7 @@ require_once VIEW_PATH . 'layouts/header.php';
                             <button type="submit" class="btn btn-primary w-100 fw-bold"><i class="bi bi-filter me-1"></i> Filter</button>
                         </div>
                         <div class="col-12 mt-2">
-                             <div class="form-text small">Menampilkan laporan untuk: <strong><?= SCHOOL_NAME ?></strong></div>
+                            <div class="form-text small">Menampilkan laporan untuk: <strong><?= SCHOOL_NAME ?></strong></div>
                         </div>
                     </form>
                 </div>
@@ -56,7 +56,8 @@ require_once VIEW_PATH . 'layouts/header.php';
                         <table class="table table-hover align-middle mb-0">
                             <thead class="bg-light">
                                 <tr>
-                                    <th class="ps-4 py-3">NIS</th>
+                                    <th class="ps-4 py-3">No</th>
+
                                     <th class="py-3">Nama Siswa</th>
                                     <th class="py-3 text-center">H</th>
                                     <th class="py-3 text-center">S</th>
@@ -72,7 +73,9 @@ require_once VIEW_PATH . 'layouts/header.php';
                                     $pct = $r['total'] > 0 ? round(($r['h'] / $r['total']) * 100) : 0;
                                 ?>
                                 <tr>
-                                    <td class="ps-4"><?= $r['nis'] ?></td>
+                                    <td class="ps-4">#<?= $r['nis'] ?></td>
+
+
                                     <td class="fw-bold"><?= htmlspecialchars($r['nama']) ?></td>
                                     <td class="text-center"><?= $r['h'] ?></td>
                                     <td class="text-center"><?= $r['s'] ?></td>
@@ -98,4 +101,4 @@ require_once VIEW_PATH . 'layouts/header.php';
         <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>
     </div>
 
-    <script src="<?= BASE_URL ?>/public/js/main.js"></script>
+

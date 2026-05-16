@@ -19,13 +19,19 @@ $abs = db_fetch_one(db_query(
 // Grafik 7 hari
 $grafik = db_fetch_all(db_query(
     "SELECT DATE_FORMAT(tanggal,'%d/%m') tgl,
-            SUM(status='H') h, SUM(status='A') a
-     FROM absensi WHERE tanggal >= DATE_SUB(CURDATE(), INTERVAL 29 DAY)
+            SUM(status='H') h,
+            SUM(status='S') s,
+            SUM(status='I') i,
+            SUM(status='A') a
+     FROM absensi WHERE tanggal >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
      GROUP BY tanggal ORDER BY tanggal ASC"
 ));
 $gLabel = json_encode(array_column($grafik,'tgl'));
 $gHadir = json_encode(array_column($grafik,'h'));
+$gSakit = json_encode(array_column($grafik,'s'));
+$gIzin  = json_encode(array_column($grafik,'i'));
 $gAlpa  = json_encode(array_column($grafik,'a'));
+
 $totalAbs = max(1, (int)$abs['h']+(int)$abs['s']+(int)$abs['i']+(int)$abs['a']);
 
 // Siswa alpa terbanyak
@@ -50,8 +56,7 @@ $statusMap = ['H'=>['Hadir','#10b981'],'S'=>['Sakit','#f59e0b'],'I'=>['Izin','#0
 $pageTitle = 'Dashboard Admin';
 require_once VIEW_PATH . 'layouts/header.php'; 
 ?>
-<body>
-    <div class="overlay" id="overlay"></div>
+
 
 <?php 
 $breadcrumb = [];
@@ -80,7 +85,7 @@ require_once VIEW_PATH . 'layouts/navbar.php';
         <div class="sicon"><i class="bi <?=$ic?>"></i></div>
         <div>
           <div class="sval"><?= number_format($val) ?></div>
-          <div class="slbl"><?=$lbl?></div>
+<div class="slbl" style="color:#000;"><?=$lbl?></div>
         </div>
       </div>
     </div>
@@ -88,7 +93,7 @@ require_once VIEW_PATH . 'layouts/navbar.php';
   </div>
 
   <!-- ABSENSI HARI INI -->
-  <div class="card mb-4">
+<div class="card mb-4 absensi-card" data-tilt>
     <div class="card-hd">
       <h2><i class="bi bi-calendar-check-fill"></i> Absensi Hari Ini — <?= date('d F Y') ?></h2>
       <a href="<?=BASE_URL?>/absensi/input" class="btn btn-sm" style="background:var(--primary);color:#fff;border-radius:8px;font-size:.78rem;padding:.35rem .8rem">
@@ -98,23 +103,18 @@ require_once VIEW_PATH . 'layouts/navbar.php';
     <div class="card-bd">
       <div class="row g-3">
         <?php
-        $absCfg=[
-          ['ah','bi-check-circle-fill','Hadir',$abs['h']],
-          ['as','bi-thermometer-half','Sakit',$abs['s']],
-          ['ai','bi-envelope-fill','Izin',$abs['i']],
-          ['aa','bi-x-circle-fill','Alpa',$abs['a']],
+        $rekapCfg = [
+            ['#10b981', 'bi-check-circle-fill', 'Hadir', $abs['h']],
+            ['#f59e0b', 'bi-thermometer-half', 'Sakit', $abs['s']],
+            ['#06b6d4', 'bi-envelope-fill', 'Izin', $abs['i']],
+            ['#ef4444', 'bi-x-circle-fill', 'Alpa', $abs['a']]
         ];
-        foreach($absCfg as [$cls,$ic,$lbl,$val]):
-          $pct=round((int)$val/$totalAbs*100);
-        ?>
+        foreach ($rekapCfg as [$clr, $ic, $lbl, $val]): ?>
         <div class="col-6 col-md-3">
-          <div class="abcard <?=$cls?>">
-            <div>
-              <div class="num"><?=$val?></div>
-              <div class="lbl"><i class="bi <?=$ic?> me-1"></i><?=$lbl?></div>
+            <div class="rekap-item shadow-sm">
+                <div class="rnum" style="color: <?= $clr ?>"><?= $val ?></div>
+                <div class="rlbl"><i class="bi <?= $ic ?> me-1"></i><?= $lbl ?></div>
             </div>
-            <div class="pct"><?=$pct?>%</div>
-          </div>
         </div>
         <?php endforeach; ?>
       </div>
@@ -126,7 +126,7 @@ require_once VIEW_PATH . 'layouts/navbar.php';
     <div class="col-12">
       <div class="card">
         <div class="card-hd">
-          <h2><i class="bi bi-bar-chart-line-fill"></i> Tren Kehadiran (30 Hari Terakhir)</h2>
+<h2><i class="bi bi-bar-chart-line-fill"></i> Tren Kehadiran (7 Hari Terakhir)</h2>
         </div>
         <div class="card-bd"><canvas id="ch" height="280"></canvas></div>
       </div>
@@ -136,8 +136,8 @@ require_once VIEW_PATH . 'layouts/navbar.php';
 
 
     </div><!-- /.page -->
-  </div><!-- /.page -->
 </div><!-- /.main -->
+
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -146,8 +146,10 @@ require_once VIEW_PATH . 'layouts/navbar.php';
         data: {
           labels: <?= $gLabel ?>,
           datasets: [
-            { label: 'Hadir', data: <?= $gHadir ?>, backgroundColor: 'rgba(99, 102, 241, 0.8)', borderRadius: 6 },
-            { label: 'Alpa',  data: <?= $gAlpa ?>,  backgroundColor: 'rgba(239, 68, 68, 0.8)',  borderRadius: 6 }
+            { label: 'Hadir', data: <?= $gHadir ?>, backgroundColor: 'rgba(16, 185, 129, 0.75)', borderRadius: 6 },
+            { label: 'Sakit', data: <?= $gSakit ?>, backgroundColor: 'rgba(245, 158, 11, 0.75)', borderRadius: 6 },
+            { label: 'Izin',  data: <?= $gIzin ?>,  backgroundColor: 'rgba(6, 182, 212, 0.75)',  borderRadius: 6 },
+            { label: 'Alpa',  data: <?= $gAlpa ?>,  backgroundColor: 'rgba(239, 68, 68, 0.75)',  borderRadius: 6 }
           ]
         },
         options: {

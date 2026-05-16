@@ -92,16 +92,30 @@ require_once VIEW_PATH . 'layouts/header.php';
                                 <div class="mb-3 text-center">
                                     <div class="mx-auto bg-light border rounded overflow-hidden d-flex align-items-center justify-content-center mb-2" style="width: 120px; height: 150px;" id="previewBox">
                                         <?php if ($s['foto']): ?>
-                                            <img src="<?= BASE_URL ?>/public/uploads/siswa/<?= $s['foto'] ?>" class="w-100 h-100 object-fit-cover">
+                                            <img src="<?= BASE_URL ?>/public/uploads/siswa/<?= $s['foto'] ?>" class="w-100 h-100 object-fit-cover" alt=""/>
                                         <?php else: ?>
                                             <i class="bi bi-person-fill text-secondary fs-1"></i>
                                         <?php endif; ?>
                                     </div>
-                                    <label class="btn btn-sm btn-outline-primary" for="fotoInput">
-                                        <i class="bi bi-upload me-1"></i> Ubah Foto
-                                    </label>
+
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <label class="btn btn-sm btn-outline-primary" for="fotoInput">
+                                            <i class="bi bi-upload me-1"></i> Ubah Foto
+                                        </label>
+                                        <?php if (!empty($s['foto'])): ?>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" id="btnHapusFoto" 
+                                                    onclick="return confirm('Hapus foto siswa ini?')">
+                                                <i class="bi bi-trash me-1"></i> Hapus
+                                            </button>
+                                        <?php endif; ?>
+                                    </div>
+
+                                    <!-- flag untuk hapus foto tanpa harus upload foto baru -->
+                                    <input type="hidden" name="hapus_foto" value="0" id="hapusFotoFlag">
+
                                     <input type="file" name="foto" id="fotoInput" class="d-none" accept="image/*">
                                 </div>
+
 
                                 <div class="mb-0">
                                     <label class="form-label fw-bold small">No. Telp (HP)</label>
@@ -126,15 +140,32 @@ require_once VIEW_PATH . 'layouts/header.php';
     <script src="<?= BASE_URL ?>/public/js/main.js"></script>
     <script>
         // Preview Foto
-        document.getElementById('fotoInput').addEventListener('change', function(e) {
+        const fotoInput = document.getElementById('fotoInput');
+        const previewBox = document.getElementById('previewBox');
+        const hapusFotoFlag = document.getElementById('hapusFotoFlag');
+
+        fotoInput?.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
+                // Kalau user upload foto baru, otomatis batal hapus
+                if (hapusFotoFlag) hapusFotoFlag.value = '0';
+
                 const reader = new FileReader();
                 reader.onload = function(event) {
-                    const previewBox = document.getElementById('previewBox');
-                    previewBox.innerHTML = `<img src="${event.target.result}" class="w-100 h-100 object-fit-cover">`;
+                    if (!previewBox) return;
+                    previewBox.innerHTML = `<img src="${event.target.result}" class="w-100 h-100 object-fit-cover" alt=""/>`;
                 }
                 reader.readAsDataURL(file);
             }
         });
+
+        // Hapus Foto (tanpa upload foto baru)
+        const btnHapusFoto = document.getElementById('btnHapusFoto');
+        btnHapusFoto?.addEventListener('click', function() {
+            if (hapusFotoFlag) hapusFotoFlag.value = '1';
+            if (previewBox) previewBox.innerHTML = '<i class="bi bi-person-fill text-secondary fs-1"></i>';
+            // Kosongkan input file agar tidak mengirim file lama
+            if (fotoInput) fotoInput.value = '';
+        });
     </script>
+

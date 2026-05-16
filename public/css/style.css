@@ -1,5 +1,5 @@
 /* ============================================================
-   style.css — Premium UI Design for Sistem Absensi Sekolah
+  style.css — Premium UI Design for Sistem Absensi Sekolah
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap');
@@ -108,6 +108,7 @@ body.collapsed .sb-brand { justify-content: center; padding: 1.5rem 0; }
   .sb { transform: translateX(-100%); }
   .sb.open { transform: translateX(0); width: var(--sb-width) !important; }
   .tb { left: 0 !important; padding: 0 1rem; }
+  .tb-toggle { display: flex !important; }
 }
 
 /* --- SIDEBAR COMPONENTS --- */
@@ -178,12 +179,12 @@ body.collapsed .sb-brand { justify-content: center; padding: 1.5rem 0; }
 .sb-logout:hover { color: var(--danger); transform: translateX(3px); }
 
 /* --- TOPBAR COMPONENTS --- */
-.tb-toggle { background: #f1f5f9; border: none; width: 42px; height: 42px; color: var(--text-muted); cursor: pointer; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: .2s; }
+.tb-toggle { display: none; background: #f1f5f9; border: none; width: 42px; height: 42px; color: var(--text-muted); cursor: pointer; font-size: 1.25rem; align-items: center; justify-content: center; border-radius: 10px; transition: .2s; }
 .tb-toggle:hover { background: var(--primary-light); color: var(--primary); }
 
-.tb-title { font-weight: 800; font-size: 1.35rem; color: var(--text-main); margin-left: 1rem; letter-spacing: -0.02em; }
+.tb-title { font-weight: 800; font-size: 1.35rem; color: var(--text-main); margin-left: 1rem; letter-spacing: -0.02em; flex: 1 1 auto; min-width: 0; }
 
-.tb-right { display: flex; align-items: center; gap: 2rem; margin-left: auto; }
+.tb-right { display: flex; align-items: center; gap: 1rem; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
 .tb-date { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 0.6rem; background: #f8fafc; padding: 0.6rem 1rem; border-radius: 10px; border: 1px solid var(--border-color); }
 .tb-user-btn { display: flex; align-items: center; gap: 0.75rem; background: none; border: none; padding: 0.5rem; border-radius: 12px; transition: .2s; }
 .tb-user-btn:hover { background: #f8fafc; }
@@ -200,9 +201,10 @@ body.collapsed .sb-brand { justify-content: center; padding: 1.5rem 0; }
   transition: var(--transition);
 }
 .card:hover { box-shadow: var(--shadow-md); }
-.card-hd { padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
-.card-hd h2 { font-size: 1.1rem; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 0.75rem; color: var(--text-main); }
+.card-hd { padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.card-hd h2 { font-size: 1.1rem; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 0.75rem; color: var(--text-main); flex: 1 1 auto; min-width: 0; word-break: break-word; }
 .card-hd h2 i { color: var(--primary); }
+.card-hd .btn { flex-shrink: 0; }
 .card-bd { padding: 1.75rem; }
 
 /* --- PAGE HEADER --- */
@@ -249,7 +251,8 @@ body.collapsed .sb-brand { justify-content: center; padding: 1.5rem 0; }
 .ba { background: #fee2e2; color: #991b1b; } /* Alpa */
 
 /* --- OVERLAY --- */
-.overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1045; display: none; transition: .3s; }
+.overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1030; display: none; transition: .3s; pointer-events: none; }
+.overlay.show { display: block; pointer-events: auto; }
 .overlay.show { display: block; }
 
 /* --- FOOTER BAR --- */

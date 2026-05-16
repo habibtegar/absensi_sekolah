@@ -25,6 +25,7 @@ $pageDesc  = $pageDesc  ?? 'Sistem Absensi Sekolah berbasis web';
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Custom CSS -->
-  <link href="<?= BASE_URL ?>/public/css/style.css" rel="stylesheet" />
+  <link href="<?= BASE_URL ?>/public/css/style.css?v=<?= time() ?>" rel="stylesheet" />
+  <link href="<?= BASE_URL ?>/public/css/dashboard.css?v=<?= time() ?>" rel="stylesheet" />
 </head>
 <body>

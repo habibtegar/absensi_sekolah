@@ -148,7 +148,17 @@ class SiswaController
             'foto'          => $existingSiswa['foto']
         ];
 
-        // Handle Upload Foto Baru
+        // Hapus Foto jika user menekan tombol hapus
+        $hapusFoto = ($_POST['hapus_foto'] ?? '0') === '1';
+        if ($hapusFoto) {
+            if (!empty($existingSiswa['foto'])) {
+                $oldPath = __DIR__ . '/../../public/uploads/siswa/' . $existingSiswa['foto'];
+                if (file_exists($oldPath)) unlink($oldPath);
+            }
+            $data['foto'] = null;
+        }
+
+        // Handle Upload Foto Baru (jika ada)
         if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
             // Hapus foto lama jika ada
             if ($existingSiswa['foto']) {
@@ -157,6 +167,7 @@ class SiswaController
             }
             $data['foto'] = self::uploadFoto($_FILES['foto']);
         }
+
 
         try {
             if (Siswa::update($id, $data)) {

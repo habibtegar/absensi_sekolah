@@ -18,6 +18,18 @@ $siswa = db_fetch_one(db_query(
      WHERE s.user_id = ?",
     "i", [$user['id']]
 ));
+// fallback: jika foto tidak terambil dari query (misal kolom berbeda), coba ambil dari tabel user
+if ($siswa && empty($siswa['foto'])) {
+    $u = db_fetch_one(db_query(
+        "SELECT foto FROM users WHERE id=?",
+        "i",
+        [$user['id']]
+    ));
+    if ($u && !empty($u['foto'])) {
+        $siswa['foto'] = $u['foto'];
+    }
+}
+
 $siswaId = $siswa['id'] ?? 0;
 
 // Rekap bulan ini
@@ -47,6 +59,7 @@ $pageTitle = 'Dashboard Siswa';
 require_once VIEW_PATH . 'layouts/header.php'; 
 ?>
 <style>
+
     .profile-card { 
         background: linear-gradient(135deg, #4f46e5, #8b5cf6); 
         border-radius: 24px; 
@@ -83,8 +96,8 @@ require_once VIEW_PATH . 'layouts/header.php';
     .pct-ring svg { transform: rotate(-90deg); }
     .pct-ring .pct-val { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.75rem; font-weight: 800; color: var(--primary); }
 </style>
-<body>
-    <div class="overlay" id="overlay"></div>
+<div class="overlay" id="overlay"></div>
+
 
     <!-- SIDEBAR -->
     <?php require_once VIEW_PATH . 'layouts/sidebar.php'; ?>
@@ -101,10 +114,18 @@ require_once VIEW_PATH . 'layouts/header.php';
                 <!-- Profil card -->
                 <div class="col-12 col-md-6 col-lg-5">
                     <div class="profile-card shadow-sm">
-                        <div class="avatar"><i class="bi bi-person-fill"></i></div>
+                        <div class="avatar">
+                            <?php if (!empty($siswa['foto'])): ?>
+                                <img src="<?= BASE_URL ?>/public/uploads/siswa/<?= htmlspecialchars($siswa['foto']) ?>" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" alt="Foto Siswa"/>
+                            <?php else: ?>
+                                <i class="bi bi-person-fill"></i>
+                            <?php endif; ?>
+                        </div>
+
                         <div class="pname"><?= htmlspecialchars($siswa['nama'] ?? $user['nama']) ?></div>
-                        <div class="psub"><i class="bi bi-hash me-1"></i> NIS: <?= htmlspecialchars($siswa['nis'] ?? '-') ?></div>
-                        <div class="psub mt-1"><i class="bi bi-door-open me-1"></i> Kelas: <?= htmlspecialchars($siswa['nama_kelas'] ?? '-') ?></div>
+
+                        <div class="psub"><i class="bi bi-hash me-1"></i> Absen: <?= htmlspecialchars($siswa['nis'] ?? '-') ?></div>
+                        <div class="psub mt-1"><i class="bi bi-door-open me-1"></i> 10 PPLG 1</div>
                         <div class="psub mt-1"><i class="bi bi-calendar3 me-1"></i> <?= date('F Y') ?></div>
                     </div>
                 </div>
@@ -143,7 +164,7 @@ require_once VIEW_PATH . 'layouts/header.php';
                 ];
                 foreach ($rekapCfg as [$clr, $ic, $lbl, $val]): ?>
                 <div class="col-6 col-md-3">
-                    <div class="rekap-item shadow-sm border-0">
+                    <div class="rekap-item shadow-sm">
                         <div class="rnum" style="color: <?= $clr ?>"><?= $val ?></div>
                         <div class="rlbl"><i class="bi <?= $ic ?> me-1"></i><?= $lbl ?></div>
                     </div>
@@ -163,9 +184,9 @@ require_once VIEW_PATH . 'layouts/header.php';
                             <thead class="bg-light">
                                 <tr>
                                     <th class="ps-4 py-3">Tanggal</th>
-                                    <th class="py-3">Mata Pelajaran</th>
                                     <th class="py-3">Keterangan</th>
                                     <th class="pe-4 py-3 text-center">Status</th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -176,8 +197,8 @@ require_once VIEW_PATH . 'layouts/header.php';
                                 <?php else: foreach ($riwayat as $r): $bc = $bCls[$r['status']] ?? ''; $sl = $stLbl[$r['status']] ?? $r['status']; ?>
                                 <tr>
                                     <td class="ps-4"><?= date('d M Y', strtotime($r['tanggal'])) ?></td>
-                                    <td><?= htmlspecialchars($r['nama_mapel'] ?? '-') ?></td>
                                     <td class="text-muted italic small"><?= htmlspecialchars($r['keterangan'] ?: '-') ?></td>
+
                                     <td class="pe-4 text-center">
                                         <span class="badge <?= $bc ?> rounded-pill px-3"><?= $sl ?></span>
                                     </td>

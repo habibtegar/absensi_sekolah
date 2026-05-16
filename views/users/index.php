@@ -8,8 +8,6 @@ $pageTitle = 'Manajemen Pengguna';
 require_once VIEW_PATH . 'layouts/header.php';
 ?>
 <body>
-    <div class="overlay" id="overlay"></div>
-
     <?php require_once VIEW_PATH . 'layouts/sidebar.php'; ?>
     <?php 
     $breadcrumb = [['label' => 'Pengguna']];
@@ -107,9 +105,12 @@ require_once VIEW_PATH . 'layouts/header.php';
         </div>
     </div>
 
+
     <script src="<?= BASE_URL ?>/public/js/main.js"></script>
+
     <script>
         function confirmDelete(id, name) {
+
             document.getElementById('delId').value = id;
             document.getElementById('delName').textContent = name;
             new bootstrap.Modal(document.getElementById('modalDelete')).show();

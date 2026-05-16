@@ -76,6 +76,18 @@ require_once VIEW_PATH . 'layouts/header.php';
                                         <label class="form-label small fw-bold">Alamat Lengkap</label>
                                         <textarea name="alamat" class="form-control shadow-none" rows="3" placeholder="Alamat tinggal saat ini"></textarea>
                                     </div>
+                                    <div class="col-12 mt-4">
+                                        <h6 class="border-bottom pb-2 mb-3 text-muted">Informasi Akun Login (Opsional)</h6>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Username</label>
+                                        <input type="text" name="username" class="form-control shadow-none" placeholder="Username untuk login">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Password</label>
+                                        <input type="password" name="password" class="form-control shadow-none" placeholder="Password untuk login">
+                                        <div class="form-text small">Jika dikosongkan, akan otomatis disamakan dengan NIP/Username.</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

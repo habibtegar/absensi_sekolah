@@ -116,8 +116,8 @@ h1{font-size:1.4rem;font-weight:700;color:var(--text);text-align:center;margin-b
       <div class="input-group">
         <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
         <input type="text" id="nama" name="nama" class="form-control"
-               placeholder="Masukkan nama lengkap" maxlength="100" required
-               value="<?= htmlspecialchars($_POST['nama'] ?? '') ?>"/>
+              placeholder="Masukkan nama lengkap" maxlength="100" required
+              value="<?= htmlspecialchars($_POST['nama'] ?? '') ?>"/>
       </div>
       <div class="err-msg" id="errNama">Nama tidak boleh kosong.</div>
     </div>

@@ -8,28 +8,81 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------
   // 1. SIDEBAR TOGGLE (desktop collapse + mobile overlay)
   // --------------------------------------------------------
-  // 1. SIDEBAR TOGGLE (mobile)
   const sb      = document.getElementById('sb');
   const togBtn  = document.getElementById('togBtn');
   const main    = document.getElementById('main');
   const tb      = document.getElementById('tb');
-  const overlay = document.getElementById('overlay');
+  const overlays = document.querySelectorAll('#overlay');
 
-  togBtn?.addEventListener('click', () => {
-    if (window.innerWidth > 768) {
-      // Desktop: Toggle collapse
+  // Anti double-trigger (biar hamburger ga perlu ditekan berkali-kali)
+  let lastToggleAt = 0;
+  const TOGGLE_LOCK_MS = 250;
+
+  // Catatan:
+  // Jangan pasang handler langsung ke #togBtn (click/touch/pointer) karena bisa memicu toggle ganda
+  // di beberapa device. Kita pakai 1 jalur saja: delegated handler di document.
+
+
+
+  function setOverlay(show) {
+    overlays.forEach(o => {
+      if (!o) return;
+      o.classList.toggle('show', !!show);
+    });
+  }
+
+  // Safety: pastikan overlay & sidebar tidak "nyangkut" saat pertama load
+  // (ini bisa membuat hamburger terlihat tapi tidak bisa di-tap karena tertutup overlay).
+  setOverlay(false);
+  sb?.classList.remove('open');
+
+  const openSidebar = () => {
+    if (!sb) return;
+    sb.classList.add('open');
+    setOverlay(true);
+  };
+
+  const closeSidebar = () => {
+    if (!sb) return;
+    sb.classList.remove('open');
+    setOverlay(false);
+  };
+
+  // Delegated pointer handler (lebih stabil untuk mobile/touch)
+  document.addEventListener('pointerup', (e) => {
+    if (!togBtn) return;
+
+    const btn = e.target && e.target.closest ? e.target.closest('#togBtn') : null;
+    if (!btn) return;
+
+    // lock supaya 1 gesture cuma 1 toggle
+    const now = Date.now();
+    if (now - lastToggleAt < TOGGLE_LOCK_MS) return;
+    lastToggleAt = now;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (window.innerWidth > 991.98) {
       document.body.classList.toggle('collapsed');
-    } else {
-      // Mobile: Toggle slide-in
-      sb?.classList.toggle('open');
-      overlay?.classList.toggle('show');
+      return;
     }
+
+    const isOpen = !!sb?.classList.contains('open');
+    if (isOpen) closeSidebar();
+    else openSidebar();
   });
 
-  overlay?.addEventListener('click', () => {
-    sb?.classList.remove('open');
-    overlay?.classList.remove('show');
+
+
+
+  overlays.forEach(o => {
+    o?.addEventListener('click', () => {
+      sb?.classList.remove('open');
+      setOverlay(false);
+    });
   });
+
 
   // --------------------------------------------------------
   // 2. KONFIRMASI HAPUS
