@@ -36,11 +36,15 @@ $totalAbs = max(1, (int)$abs['h']+(int)$abs['s']+(int)$abs['i']+(int)$abs['a']);
 
 // Siswa alpa terbanyak
 $alpaTerbanyak = db_fetch_all(db_query(
-    "SELECT s.nama, k.nama_kelas, COUNT(*) jml
-     FROM absensi a JOIN siswa s ON a.siswa_id=s.id JOIN kelas k ON a.kelas_id=k.id
-     WHERE a.status='A' AND MONTH(a.tanggal)=MONTH(CURDATE())
-     GROUP BY a.siswa_id ORDER BY jml DESC LIMIT 5"
+    "SELECT s.nama, k.nama_kelas, COUNT(a.id) AS jml 
+     FROM absensi a 
+     JOIN siswa s ON a.siswa_id = s.id 
+     JOIN kelas k ON a.kelas_id = k.id 
+     WHERE a.status = 'A' AND MONTH(a.tanggal) = MONTH(CURDATE()) 
+     GROUP BY a.siswa_id, s.nama, k.nama_kelas 
+     ORDER BY jml DESC LIMIT 5"
 ));
+
 
 // Absensi terbaru
 $recent = db_fetch_all(db_query(

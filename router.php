@@ -30,6 +30,11 @@ switch ($routeKey) {
         AuthController::processLogin();
         break;
 
+    case 'GET login/proses':
+        header("Location: " . BASE_URL . "/login?err=bot");
+        exit;
+        break;
+
     case 'GET logout':
         AuthController::logout();
         break;

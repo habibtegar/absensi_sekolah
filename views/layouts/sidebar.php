@@ -51,12 +51,15 @@ $menus = [
 $currentMenu = $menus[$role] ?? $menus['siswa'];
 ?>
 
+<!-- SIDEBAR OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
 <!-- SIDEBAR -->
 <nav id="sb" class="sb">
   <!-- Logo -->
   <div class="sb-brand">
     <div class="sb-logo">
-      <i class="bi bi-mortarboard-fill"></i>
+      <img src="<?= BASE_URL ?>/public/img/logo.png" alt="<?= APP_NAME ?>" class="sb-logo-img">
     </div>
     <div class="sb-brand-txt">
       <span class="t1"><?= APP_NAME ?></span>

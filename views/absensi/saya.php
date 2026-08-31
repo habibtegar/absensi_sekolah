@@ -34,9 +34,6 @@ $bCls  = ['H'=>'bg-success-subtle text-success border-success-subtle', 'S'=>'bg-
 $pageTitle = 'Kehadiran Saya';
 require_once VIEW_PATH . 'layouts/header.php';
 ?>
-<body>
-    <div class="overlay" id="overlay"></div>
-
     <?php require_once VIEW_PATH . 'layouts/sidebar.php'; ?>
     <?php 
     $breadcrumb = [['label' => 'Riwayat Kehadiran']];
@@ -103,7 +100,6 @@ require_once VIEW_PATH . 'layouts/header.php';
                 </div>
             </div>
         </div>
-        <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>
     </div>
 
-    <script src="<?= BASE_URL ?>/public/js/main.js"></script>
+    <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>

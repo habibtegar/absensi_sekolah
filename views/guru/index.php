@@ -8,9 +8,6 @@ $user = AuthController::user();
 $pageTitle = 'Data Guru';
 require_once VIEW_PATH . 'layouts/header.php';
 ?>
-<body>
-    <div class="overlay" id="overlay"></div>
-
     <?php require_once VIEW_PATH . 'layouts/sidebar.php'; ?>
     <?php 
     $breadcrumb = [['label' => 'Guru']];
@@ -106,35 +103,34 @@ require_once VIEW_PATH . 'layouts/header.php';
                     </div>
                 </div>
             </div>
-        </div>
-        <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>
-    </div>
 
-    <!-- Modal Delete -->
-    <div class="modal fade" id="modalDelete" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content border-0 shadow">
-                <div class="modal-body p-4 text-center">
-                    <div class="text-danger mb-3"><i class="bi bi-exclamation-octagon fs-1"></i></div>
-                    <h5 class="mb-2">Hapus Guru?</h5>
-                    <p class="text-muted small mb-4">Hapus data <strong id="delName"></strong>?</p>
-                    <form action="<?= BASE_URL ?>/guru/hapus" method="POST">
-                        <input type="hidden" name="id" id="delId">
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-danger">Hapus</button>
-                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                        </div>
-                    </form>
+        <!-- Modal Delete -->
+        <div class="modal fade" id="modalDelete" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-body p-4 text-center">
+                        <div class="text-danger mb-3"><i class="bi bi-exclamation-octagon fs-1"></i></div>
+                        <h5 class="mb-2">Hapus Guru?</h5>
+                        <p class="text-muted small mb-4">Hapus data <strong id="delName"></strong>?</p>
+                        <form action="<?= BASE_URL ?>/guru/hapus" method="POST">
+                            <input type="hidden" name="id" id="delId">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-danger">Hapus</button>
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <script>
+            function confirmDelete(id, name) {
+                document.getElementById('delId').value = id;
+                document.getElementById('delName').textContent = name;
+                new bootstrap.Modal(document.getElementById('modalDelete')).show();
+            }
+        </script>
     </div>
 
-    <script src="<?= BASE_URL ?>/public/js/main.js"></script>
-    <script>
-        function confirmDelete(id, name) {
-            document.getElementById('delId').value = id;
-            document.getElementById('delName').textContent = name;
-            new bootstrap.Modal(document.getElementById('modalDelete')).show();
-        }
-    </script>
+    <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>

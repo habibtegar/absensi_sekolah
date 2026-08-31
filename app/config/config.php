@@ -10,8 +10,8 @@
 // ------------------------------------------------------------
 // Identitas Aplikasi
 // ------------------------------------------------------------
-define('APP_NAME', 'Absensi 10 PPLG 1');
-define('SCHOOL_NAME', 'Kelas 10 PPLG 1');
+define('APP_NAME', 'Absensi XI PPLG 1');
+define('SCHOOL_NAME', 'Kelas XI PPLG 1');
 define('APP_VERSION', '1.0.0');
 
 // ------------------------------------------------------------
@@ -21,6 +21,17 @@ define('BASE_URL', 'http://localhost/absensi_sekolah');
 define('BASE_PATH', __DIR__ . '/../../');
 define('VIEW_PATH', BASE_PATH . 'views/');
 define('UPLOAD_PATH', BASE_PATH . 'public/uploads/');
+
+// Pastikan direktori logo & file logo tersedia
+$targetLogoDir = BASE_PATH . 'public/img';
+$targetLogoFile = $targetLogoDir . '/logo.png';
+$sourceLogo = 'C:/Users/user/.gemini/antigravity-ide/brain/6cd71fd5-e80f-4b89-b969-24d21bd3cf62/.user_uploaded/media_1787920628999.png';
+if (!file_exists($targetLogoFile) && file_exists($sourceLogo)) {
+    if (!is_dir($targetLogoDir)) {
+        mkdir($targetLogoDir, 0777, true);
+    }
+    @copy($sourceLogo, $targetLogoFile);
+}
 
 // ------------------------------------------------------------
 // Timezone

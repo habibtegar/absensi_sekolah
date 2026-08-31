@@ -9,6 +9,10 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 $error = $_SESSION['login_error'] ?? null;
 unset($_SESSION['login_error']);
 
+if (!$error && isset($_GET['err'])) {
+    $error = "Login gagal. Silakan periksa kembali data Anda.";
+}
+
 // Jika sudah login, langsung ke dashboard
 if (isset($_SESSION['user_id'])) {
     $role = $_SESSION['user_role'] ?? 'siswa';
@@ -100,17 +104,23 @@ if (isset($_SESSION['user_id'])) {
     }
 
     .logo-box {
-      width: 64px;
-      height: 64px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      width: 72px;
+      height: 72px;
       border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 1.25rem;
-      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
-      color: white;
-      font-size: 1.8rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: #f8fafc;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
     }
 
     .brand-section h1 {
@@ -281,7 +291,7 @@ if (isset($_SESSION['user_id'])) {
     
     <div class="brand-section">
       <div class="logo-box">
-        <i class="bi bi-mortarboard-fill"></i>
+        <img src="<?= BASE_URL ?>/public/img/logo.png" alt="<?= APP_NAME ?>">
       </div>
       <h1><?= APP_NAME ?></h1>
       <p>Silakan masuk untuk melanjutkan</p>

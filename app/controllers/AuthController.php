@@ -46,7 +46,7 @@ class AuthController
     public static function processRegister(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /absensi_sekolah/register');
+            header('Location: ' . BASE_URL . '/register');
             exit;
         }
 
@@ -149,7 +149,7 @@ class AuthController
     public static function processLogin(): void
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /absensi_sekolah/login');
+            header('Location: ' . BASE_URL . '/login');
             exit;
         }
 
@@ -234,7 +234,7 @@ class AuthController
         }
 
         session_destroy();
-        header('Location: /absensi_sekolah/login');
+        header('Location: ' . BASE_URL . '/login');
         exit;
     }
 
@@ -253,7 +253,7 @@ class AuthController
     {
         if (!self::isLoggedIn()) {
             $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'];
-            header('Location: /absensi_sekolah/login');
+            header('Location: ' . BASE_URL . '/login');
             exit;
         }
     }
@@ -303,13 +303,19 @@ class AuthController
     {
         self::requireLogin();
         $userId = $_SESSION['user_id'];
+        $currentUser = self::user();
         
         $nama    = trim($_POST['nama'] ?? '');
         $email   = trim($_POST['email'] ?? '');
         $newPass = $_POST['new_password'] ?? '';
         $confirm = $_POST['confirm_password'] ?? '';
 
-        if (empty($nama) || empty($email)) {
+        if ($currentUser['role'] === 'siswa') {
+            $existingUser = db_fetch_one(db_query("SELECT email FROM users WHERE id = ?", "i", [$userId]));
+            $email = $existingUser['email'] ?? '';
+        }
+
+        if (empty($nama) || ($currentUser['role'] !== 'siswa' && empty($email))) {
             $_SESSION['flash_message'] = ['type' => 'danger', 'text' => 'Nama dan Email wajib diisi.'];
             header('Location: ' . BASE_URL . '/profile');
             exit;
@@ -362,7 +368,6 @@ class AuthController
         db_query("UPDATE users SET nama = ?, email = ?, foto = ? WHERE id = ?", "sssi", [$nama, $email, $fotoName, $userId]);
 
         // Jika user siswa, sinkronkan juga nama siswa di tabel siswa
-        $currentUser = self::user();
         if ($currentUser['role'] === 'siswa') {
             db_query("UPDATE siswa SET nama = ? WHERE user_id = ?", "si", [$nama, $userId]);
         }
@@ -371,8 +376,10 @@ class AuthController
         $_SESSION['user_nama'] = $nama;
         $_SESSION['user_foto'] = $fotoName;
 
-        // Update password if provided
-        if (!empty($newPass)) {
+        // Siswa tidak menggunakan password.
+        if ($currentUser['role'] === 'siswa') {
+            $_SESSION['flash_message'] = ['type' => 'success', 'text' => 'Profil berhasil diperbarui.'];
+        } elseif (!empty($newPass)) {
             if (strlen($newPass) < 6) {
                 $_SESSION['flash_message'] = ['type' => 'danger', 'text' => 'Password baru minimal 6 karakter.'];
             } elseif ($newPass !== $confirm) {
@@ -413,11 +420,11 @@ class AuthController
     {
         $role = $_SESSION['user_role'] ?? 'siswa';
         $routes = [
-            'admin' => '/absensi_sekolah/dashboard/admin',
-            'guru'  => '/absensi_sekolah/dashboard/guru',
-            'siswa' => '/absensi_sekolah/dashboard/siswa',
+            'admin' => BASE_URL . '/dashboard/admin',
+            'guru'  => BASE_URL . '/dashboard/guru',
+            'siswa' => BASE_URL . '/dashboard/siswa',
         ];
-        $url = $routes[$role] ?? '/absensi_sekolah/dashboard';
+        $url = $routes[$role] ?? BASE_URL . '/dashboard';
         header("Location: $url");
         exit;
     }
@@ -426,7 +433,7 @@ class AuthController
     private static function redirectWithError(string $message): void
     {
         $_SESSION['login_error'] = $message;
-        header('Location: /absensi_sekolah/login');
+        header('Location: ' . BASE_URL . '/login');
         exit;
     }
 }

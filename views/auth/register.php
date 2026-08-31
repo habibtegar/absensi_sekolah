@@ -29,7 +29,8 @@ body::after{width:400px;height:400px;background:radial-gradient(circle,#6366f1,#
 .card{background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(79,70,229,.15);padding:2.25rem 2rem;border:1px solid rgba(255,255,255,.8);animation:slideUp .5s cubic-bezier(.16,1,.3,1) both}
 @keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 
-.logo{width:64px;height:64px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 8px 24px rgba(79,70,229,.35)}
+.logo{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden;border:2px solid #fff;background:#f8fafc}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
 .logo i{font-size:1.8rem;color:#fff}
 
 h1{font-size:1.4rem;font-weight:700;color:var(--text);text-align:center;margin-bottom:.2rem}
@@ -70,7 +71,7 @@ h1{font-size:1.4rem;font-weight:700;color:var(--text);text-align:center;margin-b
 <div class="wrapper">
 <div class="card">
 
-  <div class="logo"><i class="bi bi-person-plus-fill"></i></div>
+  <div class="logo"><img src="<?= BASE_URL ?>/public/img/logo.png" alt="<?= APP_NAME ?>"></div>
   <h1>Buat Akun Baru</h1>
   <p class="sub">Daftar untuk mengakses Sistem Absensi Sekolah</p>
 

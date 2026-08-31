@@ -8,9 +8,6 @@ $fullUser = db_fetch_one(db_query("SELECT * FROM users WHERE id=?", "i", [$_SESS
 $pageTitle = 'Profil Saya';
 require_once VIEW_PATH . 'layouts/header.php';
 ?>
-<body>
-    <div class="overlay" id="overlay"></div>
-
     <?php require_once VIEW_PATH . 'layouts/sidebar.php'; ?>
     <?php 
     $breadcrumb = [['label' => 'Profil Saya']];
@@ -21,7 +18,7 @@ require_once VIEW_PATH . 'layouts/header.php';
         <div class="page">
             <div class="ph mb-4">
                 <h1>Pengaturan Profil</h1>
-                <p>Kelola informasi akun dan kata sandi Anda</p>
+                <p>Kelola informasi akun Anda</p>
             </div>
 
             <?php if (isset($_SESSION['flash_message'])): ?>
@@ -49,7 +46,9 @@ require_once VIEW_PATH . 'layouts/header.php';
                         <span class="badge bg-primary-subtle text-primary border-primary-subtle border px-3 rounded-pill"><?= strtoupper($fullUser['role']) ?></span>
                         <hr class="my-4">
                         <div class="text-start small">
-                            <div class="mb-2"><strong>Email:</strong><br><?= htmlspecialchars($fullUser['email']) ?></div>
+                            <?php if ($fullUser['role'] !== 'siswa'): ?>
+                                <div class="mb-2"><strong>Email:</strong><br><?= htmlspecialchars($fullUser['email']) ?></div>
+                            <?php endif; ?>
                             <div><strong>Dibuat pada:</strong><br><?= date('d M Y', strtotime($fullUser['created_at'])) ?></div>
                         </div>
                     </div>
@@ -67,10 +66,12 @@ require_once VIEW_PATH . 'layouts/header.php';
                                         <label class="form-label small fw-bold">Nama Lengkap</label>
                                         <input type="text" name="nama" class="form-control shadow-none" value="<?= htmlspecialchars($fullUser['nama']) ?>" required>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Email</label>
-                                        <input type="email" name="email" class="form-control shadow-none" value="<?= htmlspecialchars($fullUser['email']) ?>" required>
-                                    </div>
+                                    <?php if ($fullUser['role'] !== 'siswa'): ?>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Email</label>
+                                            <input type="email" name="email" class="form-control shadow-none" value="<?= htmlspecialchars($fullUser['email']) ?>" required>
+                                        </div>
+                                    <?php endif; ?>
                                     
                                     <div class="col-12">
                                         <label class="form-label small fw-bold">Ganti Foto Profil</label>
@@ -88,18 +89,20 @@ require_once VIEW_PATH . 'layouts/header.php';
                                     </div>
                                     <?php endif; ?>
                                     
-                                    <div class="col-12 mt-4">
-                                        <h6 class="border-bottom pb-2 mb-3 text-muted">Ganti Password (Kosongkan jika tidak ingin diubah)</h6>
-                                    </div>
-                                    
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Password Baru</label>
-                                        <input type="password" name="new_password" class="form-control shadow-none" placeholder="Min. 6 karakter">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-bold">Konfirmasi Password Baru</label>
-                                        <input type="password" name="confirm_password" class="form-control shadow-none" placeholder="Ulangi password">
-                                    </div>
+                                    <?php if ($fullUser['role'] !== 'siswa'): ?>
+                                        <div class="col-12 mt-4">
+                                            <h6 class="border-bottom pb-2 mb-3 text-muted">Ganti Password (Kosongkan jika tidak ingin diubah)</h6>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Password Baru</label>
+                                            <input type="password" name="new_password" class="form-control shadow-none" placeholder="Min. 6 karakter">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold">Konfirmasi Password Baru</label>
+                                            <input type="password" name="confirm_password" class="form-control shadow-none" placeholder="Ulangi password">
+                                        </div>
+                                    <?php endif; ?>
                                 </div>
                                 
                                 <div class="text-end mt-4">
@@ -111,7 +114,6 @@ require_once VIEW_PATH . 'layouts/header.php';
                 </div>
             </div>
         </div>
-        <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>
     </div>
 
-    <script src="<?= BASE_URL ?>/public/js/main.js"></script>
+    <?php require_once VIEW_PATH . 'layouts/footer.php'; ?>
